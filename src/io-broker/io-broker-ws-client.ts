@@ -188,13 +188,14 @@ export class IoBrokerWsClient implements IioBrokerClient {
 	 * @remarks The {@link IoBrokerWsClient} will store a copy of the subscription ids locally to reference them later. See {@link getSubscribedIds}
 	 */
 	public async subscribeStates(stateIds: string[]): Promise<void> {
+		this.subscribedEntityIds = stateIds
+
 		if (!this.ensureClient(this.client)) {
 			this._logger.logWarning('Tried to subscribe to states, but client is not set or connected.')
 			return Promise.resolve()
 		}
 
 		this._logger.logInfo(`Subscribing to ${stateIds.length} states.`)
-		this.subscribedEntityIds = stateIds
 
 		await this.client.subscribeState(stateIds, false, this.onStateValueChange.bind(this))
 	}

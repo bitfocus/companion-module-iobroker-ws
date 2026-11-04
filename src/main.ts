@@ -61,16 +61,30 @@ export class ModuleInstance extends InstanceBase<ModuleConfig> {
 	async init(config: ModuleConfig): Promise<void> {
 		this.config = config
 
-		const wsClient = await this.getIobWsClient().connectAsync(this.updateStatus.bind(this))
+		const wsClient = this.getIobWsClient()
 		wsClient.setFeedbackCheckCb(this.checkFeedbacksByIdAsCb.bind(this))
-
-		await wsClient.loadIobObjectsAsync()
 
 		this.updateModuleConfigurations()
 
 		this.touchLastChangedFeedbacksTimeout = setInterval(this.checkLastChangedFeedbacks.bind(this), 1_000)
 
 		this.subscribeFeedbacks()
+
+		void this.initializeConnectedClientAsync(wsClient)
+	}
+
+	private async initializeConnectedClientAsync(wsClient: IoBrokerWsClient): Promise<void> {
+		await wsClient.connectAsync(this.updateStatus.bind(this))
+		if (!wsClient.isConnected()) {
+			return
+		}
+
+		try {
+			await wsClient.loadIobObjectsAsync()
+			this.updateModuleConfigurations()
+		} catch (error: unknown) {
+			this.log('error', `Could not load ioBroker objects: ${error instanceof Error ? error.message : String(error)}`)
+		}
 	}
 
 	/**

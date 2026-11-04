@@ -261,9 +261,9 @@ __metadata:
   linkType: hard
 
 "@iobroker/ws@npm:^3.0.3":
-  version: 3.0.4
-  resolution: "@iobroker/ws@npm:3.0.4"
-  checksum: 10c0/ff5608e605a416a08818a1e095ff2ad25fedcb4416d631971a366186807564c3809271343c495e9663f673b6e71520f10c4edefbc0f531ad03eaffd7a1764697
+  version: 3.1.3
+  resolution: "@iobroker/ws@npm:3.1.3"
+  checksum: 10c0/8ecde09efda648c59fbd89a431761de7bc7b687c4f6e1dbdcb224f022df179d601a33800b196fcbecba974bc85020e1cd7b76a61c0dd0def947521e5ba0d7e23
   languageName: node
   linkType: hard
 
