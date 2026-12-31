@@ -16,7 +16,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/OlliMartin/companion-module-iobroker-ws.git"
+		"url": "git+https://github.com/bitfocus/companion-module-iobroker-ws.git"
 	},
 	"engines": {
 		"node": "^22.20",
